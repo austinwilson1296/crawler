@@ -3,9 +3,18 @@ package main
 import (
 	"fmt"
 	"net/url"
+
+	// "golang.org/x/tools/go/analysis/passes/defers"
 )
 
 func (cfg *config) crawlPage(rawCurrentURL string) {
+	defer func(){
+		cfg.mu.Lock()
+		defer cfg.mu.Unlock()
+		if len(cfg.pages) >= cfg.maxPages {
+			return
+		}
+	}()
 	cfg.concurrencyControl <- struct{}{}
 	defer func() {
 		<-cfg.concurrencyControl
