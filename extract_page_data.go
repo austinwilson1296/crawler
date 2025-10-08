@@ -14,10 +14,10 @@ func extractPageData(html, pageURL string) PageData {
 	h1 := getH1FromHTML(html)
 	firstParagraph := getFirstParagraphFromHTML(html)
 
-	// Parse the page URL once
+	
 	parsedURL, err := url.Parse(pageURL)
 	if err != nil {
-		// If it's invalid, bail gracefully with minimal data
+		
 		return PageData{
 			URL:            pageURL,
 			H1:             h1,
